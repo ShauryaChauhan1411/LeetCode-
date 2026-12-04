@@ -1,0 +1,12 @@
+class Solution {
+    public int firstMatchingIndex(String s) {
+        int i=0,l=s.length()-1;
+        while(i<=l){
+            if(s.charAt(i)==s.charAt(l))
+            return i;
+            i++;
+            l--;
+        }
+        return -1;
+    }
+}
