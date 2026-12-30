@@ -3,9 +3,9 @@ class Solution {
         int arr[][]={{0,a},{1,b},{2,c}};
         int last=-1;
         Arrays.sort(arr, (x, y) -> Integer.compare(x[1], y[1]));
-        String ans="";
+        StringBuilder ans=new StringBuilder();
         while(arr[2][1]!=0){
-                char ch;
+                 char ch;
                 int n=2;
                 if(last!=arr[2][0]){
                     if(arr[2][0]==2)
@@ -27,24 +27,24 @@ class Solution {
                     last=arr[1][0];
                 }
                 else 
-                return ans;
+                return ans.toString();
                 if(n==2){
                 if(arr[2][1]>=2){
-                    ans+=ch;
-                    ans+=ch;
+                    ans.append(ch);
+                    ans.append(ch);
                     arr[2][1]-=2;
                 }
                 else{
-                    ans+=ch;
+                    ans.append(ch);
                     arr[2][1]-=1;
                 }
                 }
                 if(n==1){
-                    ans+=ch;
+                    ans.append(ch);
                     arr[1][1]-=1;
                 }
                 Arrays.sort(arr, (x, y) -> Integer.compare(x[1], y[1]));
         }
-        return ans;
+        return ans.toString();
     }
 }
